@@ -1,6 +1,6 @@
 <?php
 
-class XdgTest extends PHPUnit_Framework_TestCase
+class XdgTest extends PHPUnit\Framework\TestCase
 {
     /**
      * @return \XdgBaseDir\Xdg
@@ -67,13 +67,13 @@ class XdgTest extends PHPUnit_Framework_TestCase
         putenv('XDG_RUNTIME_DIR=/tmp/');
         $runtimeDir = $this->getXdg()->getRuntimeDir();
 
-        $this->assertEquals(is_dir($runtimeDir), true);
+        $this->assertTrue(is_dir($runtimeDir));
     }
 
     /**
      * In strict mode, an exception should be shown if XDG_RUNTIME_DIR does not exist
      *
-     * @expectedException \RuntimeException
+     * @expectedException RuntimeException
      */
     public function testGetRuntimeDirShouldThrowException()
     {
